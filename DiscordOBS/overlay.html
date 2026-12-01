@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  #popup {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: white;
+    padding: 25px 45px;
+    border-radius: 16px;
+    font-size: 32px;
+    font-weight: bold;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  #popup.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+</style>
+</head>
+<body>
+
+<div id="popup">💧 Time to drink water!</div>
+
+<script>
+  const popup = document.getElementById('popup');
+  let lastSeenId = null;
+  let hideTimeout;
+
+  async function checkTrigger() {
+    try {
+      const res = await fetch('http://localhost:8080/');
+      const data = await res.json();
+
+      if (lastSeenId === null) {
+        lastSeenId = data.id;
+        return;
+      }
+
+      if (data.id > lastSeenId) {
+        lastSeenId = data.id;
+        popup.innerText = `💧 ${data.user} says: Drink some water!`;
+        popup.classList.add('show');
+
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => {
+          popup.classList.remove('show');
+        }, 5000);
+      }
+    } catch (err) {
+    }
+  }
+
+  setInterval(checkTrigger, 500);
+</script>
+
+</body>
+</html>
