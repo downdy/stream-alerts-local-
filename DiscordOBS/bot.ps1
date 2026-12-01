@@ -1,4 +1,4 @@
-$BotToken = "MTU3NzE3ODI3Nzc4Nzg2MTA5Mw.GALlU9.zZb-lJKZNT4wuYlpFAm9Co6lfM_7i1HeEigpIA"
+$BotToken = "bot token here "
 $Port = 8080
 $HtmlPath = Join-Path $PSScriptRoot "overlay.html"
 
